@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Salary Hike Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #111827;
+      padding: 25px;
+      border-radius: 12px;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 14px;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #22c55e;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Salary Hike Calculator</h2>
+
+  <label>Current Salary</label>
+  <input type="number" id="salary" value="55000">
+
+  <label>Year 1 Hike (%)</label>
+  <input type="number" id="hike1" value="20">
+
+  <label>Year 2 Hike (%)</label>
+  <input type="number" id="hike2" value="15">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function calculate() {
+    let salary = parseFloat(document.getElementById("salary").value);
+    let hike1 = parseFloat(document.getElementById("hike1").value);
+    let hike2 = parseFloat(document.getElementById("hike2").value);
+
+    let year1Hike = salary * hike1 / 100;
+    let year1Salary = salary + year1Hike;
+
+    let year2Hike = year1Salary * hike2 / 100;
+    let year2Salary = year1Salary + year2Hike;
+
+    document.getElementById("result").innerHTML = `
+      <b>Year 1 Hike:</b> ₹${year1Hike.toFixed(2)} <br>
+      <b>Year 1 Salary:</b> ₹${year1Salary.toFixed(2)} <br><br>
+      <b>Year 2 Hike:</b> ₹${year2Hike.toFixed(2)} <br>
+      <b>Year 2 Salary:</b> ₹${year2Salary.toFixed(2)}
+    `;
+  }
+</script>
+
+</body>
+</html>
